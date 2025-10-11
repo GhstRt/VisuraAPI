@@ -59,11 +59,11 @@ class FileSerializer(serializers.ModelSerializer):
     
     def get_download_url(self, obj):
         """File indirme URL'ini döndürür"""
-        return f"/api/files/{obj.id}/download/"
+        return f"{settings.API_URL}/files/{obj.id}/download/"
     
     def get_view_url(self, obj):
         """File görüntüleme URL'ini döndürür"""
-        return f"/api/files/{obj.id}/view/"
+        return f"{settings.API_URL}/files/{obj.id}/view/"
     
     def get_file_size_human(self, obj):
         """File boyutunu human readable format'ta döndürür"""
