@@ -18,16 +18,16 @@ class DeleteWorkspace(APIView):
             return None
         return workspace
 
-    def delete(self, request, pk):
+    def delete(self, request, workspace_id):
         """
         Workspace siler (sadece OWNER).
         """
-        workspace = self.get_object(pk, request.user)
+        workspace = self.get_object(workspace_id, request.user)
         if not workspace:
             return Response({"error": "Erişim izniniz yok."}, status=status.HTTP_403_FORBIDDEN)
 
         user_role = WorkspaceUsers.objects.filter(workspace=workspace, user=request.user).first()
-        if user_role.role != "OWNER":
+        if not user_role or user_role.role != "OWNER":
             return Response({"error": "Bu workspace'i silme yetkiniz yok."}, status=status.HTTP_403_FORBIDDEN)
 
         workspace.delete()

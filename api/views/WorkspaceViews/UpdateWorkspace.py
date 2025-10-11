@@ -19,17 +19,17 @@ class UpdateWorkspace(APIView):
             return None
         return workspace
 
-    def patch(self, request, pk):
+    def patch(self, request, workspace_id):
         """
         Workspace bilgilerini günceller (sadece OWNER veya ADMIN).
         """
-        workspace = self.get_object(pk, request.user)
+        workspace = self.get_object(workspace_id, request.user)
         if not workspace:
             return Response({"error": "Erişim izniniz yok."}, status=status.HTTP_403_FORBIDDEN)
 
         # Rol kontrolü
         user_role = WorkspaceUsers.objects.filter(workspace=workspace, user=request.user).first()
-        if user_role.role not in ["OWNER", "ADMIN"]:
+        if not user_role or user_role.role not in ["OWNER", "ADMIN"]:
             return Response({"error": "Bu işlemi yapma yetkiniz yok."}, status=status.HTTP_403_FORBIDDEN)
 
         serializer = WorkspaceSerializer(workspace, data=request.data, partial=True)
