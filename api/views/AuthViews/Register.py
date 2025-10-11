@@ -1,7 +1,6 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from django.contrib.auth.hashers import make_password
 from api.models import User
 from api.serializers import UserSerializer
 
@@ -22,10 +21,11 @@ class Register(APIView):
             return Response({"status": {"code": 1, "message": "this username already taken"}, "data": {}},
                             status=status.HTTP_200_OK)
 
-        user = User.objects.create(
+        # UserManager'ın create_user method'unu kullan - doğru yol!
+        user = User.objects.create_user(
             username=username,
-            password=make_password(password),
             email=email,
+            password=password,  # Plain password gönder, UserManager hash'leyecek
             name=name
         )
 

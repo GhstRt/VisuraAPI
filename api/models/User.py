@@ -3,7 +3,6 @@ from django.contrib.auth.models import PermissionsMixin
 from django.contrib.auth.base_user import AbstractBaseUser
 from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.utils import timezone
-from django.contrib.auth.hashers import make_password
 from api.managers.UserManager import UserManager
 
 
@@ -51,7 +50,4 @@ class User(AbstractBaseUser, PermissionsMixin):
     def __str__(self):
         return self.username
     
-    def save(self, *args, **kwargs):
-        if not self.pk and self.password:
-            self.password = make_password(self.password)
-        super().save(*args, **kwargs)
+    # save() method'unu KALDIR - UserManager zaten hash'liyor
