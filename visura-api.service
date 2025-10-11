@@ -1,0 +1,15 @@
+[Unit]
+Description=Visura API Gunicorn daemon
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/visura-api
+Environment="PATH=/var/www/visura-api/venv/bin"
+ExecStart=/var/www/visura-api/venv/bin/gunicorn --config gunicorn.conf.py VisuraAPI.wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
