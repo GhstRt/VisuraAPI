@@ -20,12 +20,17 @@ from api.views.ProductViews import (
 # Project Views
 from api.views.ProjectViews import (
     CreateProject, DeleteProject, GetProject, 
-    UpdateProject, ProjectFileUpload
+    UpdateProject, ProjectFileUpload, RunProject  # RunProject eklendi
 )
 
 # File Views
 from api.views.FileViews import (
     GetFile, DownloadFile, ViewFile, DeleteFile
+)
+
+# Generation Views - YENİ EKLENEN
+from api.views.GenerationViews import (
+    CheckGeneration, ResultGeneration
 )
 
 urlpatterns = [
@@ -64,6 +69,20 @@ urlpatterns = [
     
     # Project File Upload
     path('workspaces/<int:workspace_id>/products/<int:product_id>/projects/<int:project_id>/files/upload/', ProjectFileUpload.as_view(), name='upload-file-to-project'),
+    
+    # Project Run - YENİ EKLENEN
+    path('projects/<int:project_id>/run/', RunProject.as_view(), name='run-project'),
+    
+    # ==================== GENERATION ENDPOINTS ====================
+    # Generation Management - YENİ EKLENEN
+    path('generations/', CheckGeneration.as_view(), name='get-generations'),
+    path('generations/<int:generation_id>/', CheckGeneration.as_view(), name='get-generation-detail'),
+    path('generations/<int:generation_id>/result/', ResultGeneration.as_view(), name='get-generation-result'),
+    
+    # Filtered Generation Lists - YENİ EKLENEN
+    path('workspaces/<int:workspace_id>/generations/', CheckGeneration.as_view(), name='get-workspace-generations'),
+    path('workspaces/<int:workspace_id>/products/<int:product_id>/generations/', CheckGeneration.as_view(), name='get-product-generations'),
+    path('workspaces/<int:workspace_id>/products/<int:product_id>/projects/<int:project_id>/generations/', CheckGeneration.as_view(), name='get-project-generations'),
     
     # ==================== FILE ENDPOINTS ====================
     # File Management
