@@ -5,7 +5,6 @@ from django.contrib.auth.hashers import make_password
 
 
 class UserSerializer(ModelSerializer):
-    customer_device_count = serializers.SerializerMethodField()
 
     class Meta:
         model = User
