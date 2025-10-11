@@ -4,13 +4,14 @@ from django.contrib.auth.base_user import AbstractBaseUser
 from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.utils import timezone
 from django.contrib.auth.hashers import make_password
+from api.managers.UserManager import UserManager
 
 
 class User(AbstractBaseUser, PermissionsMixin):
     username_validator = UnicodeUsernameValidator()
     
     # Mevcut field'larınız
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=100, blank=True)
     username = models.CharField(
         max_length=150,
         unique=True,
@@ -31,6 +32,9 @@ class User(AbstractBaseUser, PermissionsMixin):
     is_superuser = models.BooleanField(default=False)
     date_joined = models.DateTimeField(default=timezone.now)
     
+    # UserManager ekle - ÖNEMLİ!
+    objects = UserManager()
+    
     # Gerekli field'lar
     USERNAME_FIELD = 'username'
     REQUIRED_FIELDS = ['email']
@@ -39,10 +43,10 @@ class User(AbstractBaseUser, PermissionsMixin):
         db_table = 'api_user'
     
     def get_full_name(self):
-        return self.name
+        return self.name or self.username
     
     def get_short_name(self):
-        return self.name
+        return self.name or self.username
     
     def __str__(self):
         return self.username
