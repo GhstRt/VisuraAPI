@@ -6,7 +6,7 @@ from api.models import User
 from api.serializers import UserSerializer
 
 
-class CreateUser(APIView):
+class Register(APIView):
     def post(self, request):
         data = request.data
         username = data.get('username')
